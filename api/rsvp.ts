@@ -50,6 +50,13 @@ export default async function handler(req: any, res: any) {
     });
   }
 
+  console.log("[rsvp] SMTP configuration:", {
+    user: process.env.GMAIL_USER,
+    passwordExists: Boolean(process.env.GMAIL_APP_PASSWORD),
+    passwordLength: process.env.GMAIL_APP_PASSWORD?.replace(/\s/g, "").length,
+    hostEmail: process.env.HOST_EMAIL,
+  });
+
   const transporter = nodemailer.createTransport({
     host: "smtp.gmail.com",
     port: 465,
