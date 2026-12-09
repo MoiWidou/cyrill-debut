@@ -1,12 +1,12 @@
 // ✏️ Edit everything here — no other file needs to change.
 export const CONFIG = {
-  name: "Cyrill Lina Bandelaria",
-  firstName: "Cyrill",
+  name: "Cyril Lina Bandelaria",
+  firstName: "Cyril",
   eventStartISO: "2027-01-25T17:00:00+08:00", // ISO with timezone
   durationHours: 5,
   dateLabel: "January 25, 2027",
   timeLabel: "5:00 in the evening",
-  celebration: "Cyrill's 18th Birthday",
+  celebration: "Cyril's 18th Birthday",
   venue: "The Garden Pavilion",
   address: "123 Sunset Avenue, Tagaytay City, Cavite",
   dressCode: "Formal — champagne, gold & warm neutrals",
