@@ -204,13 +204,14 @@ body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opa
 
 /* ---------- photo wall: taped photos in straight rows + category panel ----------
    Photos and categories come from PHOTOS in config.ts. Colors reuse the theme tokens at the top. */
-.wall-panel{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin:0 auto 2.6rem;padding:.5rem;max-width:760px;
-  border:1px solid var(--gold);border-radius:999px;background:rgba(255,249,239,.6);backdrop-filter:blur(6px)}
-.wall-panel button{display:inline-flex;align-items:center;gap:.5rem;padding:.55rem 1.1rem;border:0;border-radius:999px;cursor:pointer;
-  background:transparent;color:var(--espresso);font:500 .78rem "DM Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase;transition:background .25s,color .25s}
-.wall-panel button small{min-width:1.4rem;padding:0 .4rem;border-radius:999px;text-align:center;background:rgba(196,154,69,.25);font-size:.7rem;letter-spacing:0}
+.wall-sec .wall-panel{display:flex;flex-wrap:nowrap;gap:.35rem;width:fit-content;max-width:100%;margin:0 auto 1.6rem;padding:.3rem;
+  overflow-x:auto;scrollbar-width:none;border:1px solid var(--gold);border-radius:999px;background:rgba(255,249,239,.6)}
+.wall-panel::-webkit-scrollbar{display:none}
+.wall-panel button{flex:none;display:inline-flex;align-items:center;gap:.35rem;padding:.38rem .8rem;border:0;border-radius:999px;cursor:pointer;white-space:nowrap;
+  background:transparent;color:var(--espresso);font:500 .7rem "DM Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;transition:background .25s,color .25s}
+.wall-panel button small{min-width:1.1rem;padding:0 .3rem;border-radius:999px;text-align:center;background:rgba(196,154,69,.25);font-size:.62rem;letter-spacing:0}
 .wall-panel button:hover{background:rgba(196,154,69,.18)}
-.wall-panel button.on{background:var(--espresso);color:var(--ivory);box-shadow:0 4px 14px rgba(73,55,43,.3)}
+.wall-panel button.on{background:var(--espresso);color:var(--ivory);box-shadow:0 3px 10px rgba(73,55,43,.3)}
 .wall-panel button.on small{background:rgba(255,249,239,.2)}
 
 .wall-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:2.6rem 1.8rem;max-width:1040px;margin-inline:auto;padding:.8rem .5rem 0}
@@ -240,7 +241,7 @@ body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opa
 .wall-nav:hover{background:var(--warm);border-color:var(--warm)}
 @media(max-width:760px){
   .wall-grid{grid-template-columns:repeat(2,1fr);gap:2.2rem 1rem}
-  .wall-panel{border-radius:22px}
+  .wall-panel button{padding:.34rem .7rem}
   .wall-nav{position:absolute;bottom:1rem}.wall-nav.prev{left:calc(50% - 56px)}.wall-nav.next{right:calc(50% - 56px)}
 }
 @media(prefers-reduced-motion:reduce){.wall-item{animation:none!important;opacity:1}}
