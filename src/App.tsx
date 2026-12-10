@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
-import { CONFIG, EIGHTEEN, PHOTOS, PROGRAM, RSVP, type Photo } from "./config";
+import { CONFIG, EIGHTEEN, PROGRAM, RSVP } from "./config";
+import Gallery from "./Gallery";
 
 /* ---------- helpers ---------- */
 const start = new Date(CONFIG.eventStartISO);
@@ -150,33 +151,7 @@ const Note = () => (
   </section>
 );
 
-function Gallery() {
-  const [open, setOpen] = useState<Photo | null>(null);
-  useEffect(() => {
-    const k = (e: KeyboardEvent) => e.key === "Escape" && setOpen(null);
-    window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k);
-  }, []);
-  return (
-    <section className="section tinted s-gallery">
-      <Deco kind="bokeh" n={9} />
-      <h2 className="center">Moments in Golden Light</h2><Divider />
-      <div className="grid">
-        {PHOTOS.map((p, i) => (
-          <button key={p.src} className={`tile t${i}`} onClick={() => setOpen(p)}>
-            <Img src={p.src} alt={p.caption} />
-            <span>{p.category}</span>
-          </button>
-        ))}
-      </div>
-      {open && (
-        <div className="lightbox" onClick={() => setOpen(null)} role="dialog" aria-modal="true">
-          <Img src={open.src} alt={open.caption} className="lb-img" />
-          <p>{open.caption}</p>
-        </div>
-      )}
-    </section>
-  );
-}
+/* Gallery (taped photo wall + category panel) lives in ./Gallery.tsx */
 
 function SaveTheDate() {
   const t = useCountdown();
@@ -344,7 +319,7 @@ export default function App() {
           <Hero />
           <Note />
           <SaveTheDate />
-          <Gallery />
+          <Gallery decor={<Deco kind="bokeh" n={9} />} divider={<Divider />} />
           <Program />
           <Eighteen k="roses" />
           <Eighteen k="candles" />
