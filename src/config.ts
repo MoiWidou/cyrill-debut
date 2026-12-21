@@ -21,12 +21,14 @@ export const CONFIG = {
 
 export type Photo = { src: string; caption: string; category: string };
 export const PHOTOS: Photo[] = [
-  { src: "/photos/g1.jpg", caption: "Where it began", category: "Childhood" },
-  { src: "/photos/g2.jpg", caption: "Growing up", category: "Growing Up" },
-  { src: "/photos/g3.jpg", caption: "With family", category: "Family & Friends" },
-  { src: "/photos/g4.jpg", caption: "A favorite day", category: "Favorite Moments" },
-  { src: "/photos/g5.jpg", caption: "Golden light", category: "Pre-Debut Shoot" },
-  { src: "/photos/g6.jpg", caption: "With friends", category: "Family & Friends" },
+  { src: "/photos/g1.jpg", caption: "", category: "Portrait" },
+  { src: "/photos/g2.jpg", caption: "", category: "Portrait" },
+  { src: "/photos/g3.jpg", caption: "", category: "Portrait" },
+  { src: "/photos/g4.jpg", caption: "", category: "Portrait" },
+  { src: "/photos/g5.jpg", caption: "", category: "Landscape" },
+  { src: "/photos/g6.jpg", caption: "", category: "Portrait" },
+  { src: "/photos/g7.jpg", caption: "", category: "Landscape" },
+  { src: "/photos/g8.jpg", caption: "", category: "Portrait" },
 ];
 
 export const PROGRAM = [

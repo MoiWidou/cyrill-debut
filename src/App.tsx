@@ -29,14 +29,31 @@ const mapQ = encodeURIComponent(`${CONFIG.venue} ${CONFIG.address}`);
 const gcal = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(CONFIG.celebration)}&dates=${stamp(start)}/${stamp(end)}&location=${mapQ}`;
 
 /** Image with a golden gradient fallback so the draft looks good before photos are added. */
-function Img({ src, alt, className = "" }: { src: string; alt: string; className?: string }) {
+
+function Img({ src, alt, className = "" }: {
+  src: string;
+  alt: string;
+  className?: string;
+}) {
   const [ok, setOk] = useState(true);
+
   return (
     <div className={`img ${className}`}>
-      {ok && <img src={src} alt={alt} loading="lazy" onError={() => setOk(false)} />}
+      {ok ? (
+        <img
+          src={src}
+          alt={alt}
+          loading="eager"
+          decoding="async"
+          onError={() => setOk(false)}
+        />
+      ) : (
+        <div className="img-fallback" />
+      )}
     </div>
   );
 }
+
 
 const Floral = ({ className }: { className: string }) => (
   <svg className={`floral ${className}`} viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="#C49A45" strokeWidth="1">
