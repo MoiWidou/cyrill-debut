@@ -25,10 +25,18 @@ export const PHOTOS: Photo[] = [
   { src: "/photos/g2.jpg", caption: "", category: "Portrait" },
   { src: "/photos/g3.jpg", caption: "", category: "Portrait" },
   { src: "/photos/g4.jpg", caption: "", category: "Portrait" },
-  { src: "/photos/g5.jpg", caption: "", category: "Landscape" },
-  { src: "/photos/g6.jpg", caption: "", category: "Portrait" },
+  { src: "/photos/g5.jpg", caption: "", category: "Portrait" },
+  { src: "/photos/g6.jpg", caption: "", category: "Landscape" },
   { src: "/photos/g7.jpg", caption: "", category: "Landscape" },
   { src: "/photos/g8.jpg", caption: "", category: "Portrait" },
+  { src: "/photos/g9.jpg", caption: "", category: "Portrait" },
+  { src: "/photos/g10.jpg", caption: "", category: "Landscape" },
+  { src: "/photos/g11.jpg", caption: "", category: "Landscape" },
+  { src: "/photos/g12.jpg", caption: "", category: "Portrait" },
+  { src: "/photos/g13.jpg", caption: "", category: "Portrait" },
+  { src: "/photos/g14.jpg", caption: "", category: "Portrait" },
+  { src: "/photos/g15.jpg", caption: "", category: "Portrait" },
+  { src: "/photos/g16.jpg", caption: "", category: "Portrait" },
 ];
 
 export const PROGRAM = [
