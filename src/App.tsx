@@ -65,7 +65,7 @@ const Floral = ({ className }: { className: string }) => (
 const Divider = () => <div className="divider" aria-hidden="true"><span>✦</span></div>;
 
 /** Golden-hour atmosphere: drifting light, petals, sparkles… purely decorative. */
-type Kind = "motes" | "embers" | "petals" | "bokeh" | "stars" | "coins";
+type Kind = "motes" | "bokeh" | "stars" | "confetti" | "light" | "bluebills" | "sunpetals";
 const scatter: Kind[] = ["bokeh", "stars"];
 function Deco({ kind, n = 12, children }: { kind?: Kind; n?: number; children?: ReactNode }) {
   return (
@@ -84,12 +84,24 @@ function Deco({ kind, n = 12, children }: { kind?: Kind; n?: number; children?: 
   );
 }
 
-const Candles = () => (
-  <>{[2, 8, 92, 98].map((l, i) => (
-    <span key={l} className="candle" style={{ left: `${l}%`, height: `${90 + (i % 3) * 40}px` }}>
-      <b style={{ animationDelay: `${-i * 0.7}s` }} />
-    </span>
+/** Ribbon-wrapped gift boxes resting along the bottom of the Treasures section. */
+const Gifts = () => (
+  <>{[1, 9, 85, 93].map((l, i) => (
+    <span key={l} className={`gift g${i % 2}`} style={{ left: `${l}%`, animationDelay: `${-i * 0.8}s` }} />
   ))}</>
+);
+
+/** Arched window of light behind the Blessings section. */
+const Window = () => <span className="window" />;
+
+const Sunflower = ({ className }: { className: string }) => (
+  <svg className={`sunflower ${className}`} viewBox="-60 -60 120 120">
+    {Array.from({ length: 16 }).map((_, i) => (
+      <ellipse key={i} cx="0" cy="-39" rx="8" ry="20" fill={i % 2 ? "#F2B722" : "#FFD23F"} transform={`rotate(${i * 22.5})`} />
+    ))}
+    <circle r="25" fill="#5A3A1E" />
+    <circle r="19" fill="none" stroke="#8A5F22" strokeWidth="5" strokeDasharray="2 4" />
+  </svg>
 );
 
 /** Adds a "seen" flag the first time the section scrolls into view. */
@@ -98,7 +110,7 @@ function useReveal() {
   const [seen, setSeen] = useState(false);
   useEffect(() => {
     const el = ref.current; if (!el) return;
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect(); } }, { threshold: 0.35 });
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect(); } }, { threshold: 0.15 });
     io.observe(el); return () => io.disconnect();
   }, []);
   return [ref, seen] as const;
@@ -119,7 +131,7 @@ function Envelope({ onOpen }: { onOpen: () => void }) {
       <button className={`envelope ${opening ? "open" : ""}`} onClick={go} aria-label="Open invitation">
         <span className="env-back" />
         <span className="letter">
-          <small>An evening to remember</small>
+          <small>An afternoon to remember</small>
           <b>{CONFIG.firstName}</b>
           <small>turns eighteen</small>
         </span>
@@ -144,7 +156,7 @@ function Hero() {
       ))}
       <Floral className="tl" /><Floral className="tr" /><Floral className="bl" /><Floral className="br" />
       <div className="hero-copy">
-        <p className="eyebrow">An evening to remember</p>
+        <p className="eyebrow">An afternoon to remember</p>
         <h1>{CONFIG.name}</h1>
         <p className="script big">Celebrating Eighteen Years</p>
         <p className="date">{CONFIG.dateLabel}</p>
@@ -170,6 +182,21 @@ const Note = () => (
 
 /* Gallery (taped photo wall + category panel) lives in ./Gallery.tsx */
 
+/* Edit these to change the suggested dress colours. */
+const PASTELS: [string, string][] = [["Blush", "#F4C2C2"], ["Peach", "#FFCBA4"], ["Lavender", "#D7C6EC"],
+  ["Baby blue", "#BBD7F0"], ["Mint", "#C4E8D2"], ["Sage", "#C5D1B8"]];
+
+const DressGuide = () => (
+  <div className="dress">
+    <ul className="swatches" aria-label="Suggested colors">
+      {PASTELS.map(([name, color]) => (
+        <li key={name} style={{ background: color }} title={name} aria-label={name} />
+      ))}
+    </ul>
+    <p>Kindly wear soft pastels, and skip yellow for this one.</p>
+  </div>
+);
+
 function SaveTheDate() {
   const t = useCountdown();
   const rows: [string, string][] = [["Celebration", CONFIG.celebration], ["Time", CONFIG.timeLabel],
@@ -186,6 +213,7 @@ function SaveTheDate() {
         <Img src={CONFIG.venuePhoto} alt={CONFIG.venue} className="venue" />
         <dl>{rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       </div>
+      <DressGuide />
       <iframe className="map" title="Venue map" loading="lazy" src={`https://www.google.com/maps?q=${mapQ}&output=embed`} />
       <div className="actions">
         <a className="btn" href={`https://www.google.com/maps/dir/?api=1&destination=${mapQ}`} target="_blank" rel="noreferrer">Get directions</a>
@@ -199,7 +227,7 @@ function SaveTheDate() {
 const Program = () => (
   <section className="section s-program">
     <Deco kind="motes" n={10}><Floral className="tr" /><Floral className="bl" /></Deco>
-    <h2 className="center">An Evening of Golden Memories</h2><Divider />
+    <h2 className="center">An Afternoon of Golden Memories</h2><Divider />
     <ol className="timeline">
       {PROGRAM.map(([time, what]) => <li key={what}><time>{time}</time><span>{what}</span></li>)}
     </ol>
@@ -211,9 +239,33 @@ function Eighteen({ k }: { k: keyof typeof EIGHTEEN }) {
   const group = EIGHTEEN[k];
   const [ref, seen] = useReveal();
   const decor = {
-    roses: <Deco kind="petals" n={16} />,
-    candles: <Deco kind="embers" n={12}><Candles /></Deco>,
-    bills: <><Deco kind="stars" n={16} /><Deco kind="coins" n={7} /></>,
+    roses: (
+        <Deco kind="sunpetals" n={14}>
+        <Sunflower className="sf1" />
+        <Sunflower className="sf2" />
+        <Sunflower className="sf3" />
+        <Sunflower className="sf4" />
+        </Deco>
+    ),
+
+    candles: (
+        <Deco kind="confetti" n={22}>
+        <Gifts />
+        </Deco>
+    ),
+
+    blessings: (
+        <Deco kind="light" n={14}>
+        <Window />
+        </Deco>
+    ),
+
+    bills: (
+        <>
+        <Deco kind="stars" n={12} />
+        <Deco kind="bluebills" n={9} />
+        </>
+    ),
   }[k];
   return (
     <section ref={ref} className={`section names-sec ns-${k} ${seen ? "seen" : ""}`}>
@@ -338,9 +390,10 @@ export default function App() {
           <SaveTheDate />
           <Gallery decor={<Deco kind="bokeh" n={9} />} divider={<Divider />} />
           <Program />
-          <Eighteen k="roses" />
-          <Eighteen k="candles" />
           <Eighteen k="bills" />
+          <Eighteen k="candles" />
+          <Eighteen k="blessings" />
+          <Eighteen k="roses" />
           <Rsvp />
           <footer>With love, {CONFIG.firstName} · {CONFIG.motif}</footer>
         </main>
