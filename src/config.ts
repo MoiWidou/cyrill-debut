@@ -9,7 +9,7 @@ export const CONFIG = {
   celebration: "Cyril's 18th Birthday",
   venue: "La Isobel Venue and Resort",
   address: "Santa Cruz, Santo Tomas, Batangas",
-  dressCode: "Formal — Pastel Elegance (any pastel shade except yellow)",
+  dressCode: "Semi-Formal — Formal - Pastel Elegance (any pastel shade except yellow)",
   motif: "Pastel Elegance",
   music: "/audio/golden-hour.mp3", // add your own licensed file here
   heroPhoto: "/photos/hero.jpg",
