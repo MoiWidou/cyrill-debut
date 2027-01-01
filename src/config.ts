@@ -17,6 +17,7 @@ export const CONFIG = {
   venuePhoto: "/photos/venue.jpg",
   note: "Eighteen years of memories, dreams, laughter, and countless blessings. As I step into a new chapter of my life, I would love to celebrate this special milestone surrounded by the people who have made my journey meaningful.",
   quote: "Some of the best things happen in the last light of the day.",
+  theme: "Golden Hour"
 };
 
 export type Photo = { src: string; caption: string; category: string };

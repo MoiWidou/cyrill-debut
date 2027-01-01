@@ -565,7 +565,7 @@ export default function App() {
           <Eighteen k="blessings" />
           <Eighteen k="roses" />
           <Rsvp />
-          <footer>With love, {CONFIG.firstName} · {CONFIG.motif}</footer>
+          <footer>With love, {CONFIG.firstName} · {CONFIG.theme}</footer>
         </main>
       )}
     </>
