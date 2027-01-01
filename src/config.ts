@@ -161,6 +161,6 @@ export const EIGHTEEN = {
 // ✉️ RSVP — guests reply through the form; the endpoint (see api/rsvp.ts) sends the email + text.
 export const RSVP = {
   endpoint: "/api/rsvp",
-  maxGuests: 5, // most people one reply can cover
-  deadline: "January 10, 2027",
+  maxGuests: 2, // most people one reply can cover
+  deadline: "January 15, 2027",
 };

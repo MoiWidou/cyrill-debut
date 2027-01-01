@@ -285,76 +285,246 @@ function Rsvp() {
   const [count, setCount] = useState(1);
   const [names, setNames] = useState<string[]>([""]);
   const [email, setEmail] = useState("");
-  const [trap, setTrap] = useState(""); // honeypot: real guests never fill this
+  const [trap, setTrap] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "done">("idle");
   const [error, setError] = useState("");
   const [note, setNote] = useState("");
 
   const setGuests = (n: number) => {
     setCount(n);
-    setNames((p) => Array.from({ length: n }, (_, i) => p[i] ?? ""));
+
+    setNames((p) =>
+      Array.from(
+        { length: n },
+        (_, i) => p[i] ?? ""
+      )
+    );
   };
-  const shown = attending ? names : names.slice(0, 1);
+
+  const shown = attending ? names.slice(0, count) : names.slice(0, 1);
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
+
     if (trap) return;
+
     const guests = shown.map((n) => n.trim());
-    if (guests.some((n) => !n)) return setError(attending ? "Please enter every guest's name." : "Please enter your name.");
-    if (!/^\S+@\S+\.\S+$/.test(email.trim())) return setError("Enter a valid email address.");
-    setError(""); setStatus("sending");
+
+    if (guests.some((n) => !n)) {
+      return setError(
+        attending
+          ? "Please enter every guest's name."
+          : "Please enter your name."
+      );
+    }
+
+    if (!/^\S+@\S+\.\S+$/.test(email.trim())) {
+      return setError("Enter a valid email address.");
+    }
+
+    setError("");
+    setStatus("sending");
+
     try {
       const res = await fetch(RSVP.endpoint, {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ attending, guests, email: email.trim(), event: CONFIG.celebration }),
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          attending,
+          guests,
+          email: email.trim(),
+          event: CONFIG.celebration,
+        }),
       });
-      if (!res.ok) throw new Error();
-      const r: { email?: boolean } = await res.json();
-      setNote(r.email ? `We've sent a confirmation email to ${email.trim()}.` : "Your reply is saved, but we couldn't send the confirmation email. We'll reach out soon.");
+
+      if (!res.ok) {
+        throw new Error("RSVP submission failed.");
+      }
+
+      const r: {
+        email?: boolean;
+        saved?: boolean;
+        action?: "created" | "updated" | null;
+      } = await res.json();
+
+      if (!r.saved) {
+        throw new Error("RSVP could not be saved.");
+      }
+
+      const actionText =
+        r.action === "updated"
+          ? "Your RSVP has been updated."
+          : "Your RSVP has been registered.";
+
+      setNote(
+        r.email
+          ? `${actionText} We've sent a confirmation email to ${email.trim()}.`
+          : `${actionText} However, we couldn't send the confirmation email. We'll reach out soon.`
+      );
+
       setStatus("done");
     } catch {
-      setError("We couldn't send your reply. Please check your connection and try again.");
+      setError(
+        "We couldn't save your reply. Please check your connection and try again."
+      );
+
       setStatus("idle");
     }
   };
 
   return (
     <section className="section s-rsvp">
-      <Deco kind="motes" n={10}><Floral className="tl" /><Floral className="br" /></Deco>
-      <h2 className="center">Kindly Reply</h2><Divider />
-      <p className="blurb">Please respond by {RSVP.deadline}. We'll send your confirmation by email.</p>
+      <Deco kind="motes" n={10}>
+        <Floral className="tl" />
+        <Floral className="br" />
+      </Deco>
+
+      <h2 className="center">Kindly Reply</h2>
+      <Divider />
+
+      <p className="blurb">
+        Please respond by {RSVP.deadline}. We'll send your confirmation by email.
+      </p>
+
       {status === "done" ? (
         <div className="rsvp-card thanks" role="status">
-          <h3>{attending ? "See you there!" : "You will be missed"}</h3>
-          <p>{attending ? `Thank you, ${names[0].trim()}. ${names.slice(0, count).length} seat(s) are saved for your group.` : "Thank you for letting us know."}</p>
+          <h3>
+            {attending ? "See you there!" : "You will be missed"}
+          </h3>
+
+          <p>
+            {attending
+              ? `Thank you, ${names[0].trim()}. ${shown.length} seat(s) are saved for your group.`
+              : "Thank you for letting us know."}
+          </p>
+
           <p>{note}</p>
         </div>
       ) : (
-        <form className="rsvp-card" onSubmit={submit} noValidate>
-          <div className="choice" role="radiogroup" aria-label="Will you attend?">
-            <button type="button" role="radio" aria-checked={attending} className={attending ? "on" : ""} onClick={() => setAttending(true)}>Joyfully accept</button>
-            <button type="button" role="radio" aria-checked={!attending} className={!attending ? "on" : ""} onClick={() => setAttending(false)}>Regretfully decline</button>
+        <form
+          className="rsvp-card"
+          onSubmit={submit}
+          noValidate
+        >
+          <div
+            className="choice"
+            role="radiogroup"
+            aria-label="Will you attend?"
+          >
+            <button
+              type="button"
+              role="radio"
+              aria-checked={attending}
+              className={attending ? "on" : ""}
+              onClick={() => {
+                setAttending(true);
+                setError("");
+              }}
+            >
+              Joyfully accept
+            </button>
+
+            <button
+              type="button"
+              role="radio"
+              aria-checked={!attending}
+              className={!attending ? "on" : ""}
+              onClick={() => {
+                setAttending(false);
+                setError("");
+              }}
+            >
+              Regretfully decline
+            </button>
           </div>
-          <label>Email<input type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} /></label>
+
+          <label>
+            Email
+            <input
+              type="email"
+              autoComplete="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
+          </label>
+
           {attending && (
             <div className="stepper">
               <span>How many are attending?</span>
-              <button type="button" aria-label="Fewer guests" disabled={count <= 1} onClick={() => setGuests(count - 1)}>−</button>
+
+              <button
+                type="button"
+                aria-label="Fewer guests"
+                disabled={count <= 1}
+                onClick={() => setGuests(count - 1)}
+              >
+                −
+              </button>
+
               <b aria-live="polite">{count}</b>
-              <button type="button" aria-label="More guests" disabled={count >= RSVP.maxGuests} onClick={() => setGuests(count + 1)}>+</button>
+
+              <button
+                type="button"
+                aria-label="More guests"
+                disabled={count >= RSVP.maxGuests}
+                onClick={() => setGuests(count + 1)}
+              >
+                +
+              </button>
             </div>
           )}
+
           <div className="guests">
             {shown.map((n, i) => (
               <label key={i}>
-                {attending ? (i === 0 ? "Guest 1 (you)" : `Guest ${i + 1}`) : "Your name"}
-                <input value={n} autoComplete={i === 0 ? "name" : "off"} onChange={(e) => setNames((p) => p.map((x, j) => (j === i ? e.target.value : x)))} />
+                {attending
+                  ? i === 0
+                    ? "Guest 1 (you)"
+                    : `Guest ${i + 1}`
+                  : "Your name"}
+
+                <input
+                  value={n}
+                  autoComplete={i === 0 ? "name" : "off"}
+                  onChange={(e) =>
+                    setNames((p) =>
+                      p.map((x, j) =>
+                        j === i ? e.target.value : x
+                      )
+                    )
+                  }
+                />
               </label>
             ))}
           </div>
-          <input className="hp" tabIndex={-1} autoComplete="off" aria-hidden="true" value={trap} onChange={(e) => setTrap(e.target.value)} />
-          {error && <p className="rsvp-error" role="alert">{error}</p>}
-          <button className="btn" disabled={status === "sending"}>{status === "sending" ? "Sending…" : attending ? "Confirm attendance" : "Send reply"}</button>
+
+          <input
+            className="hp"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            value={trap}
+            onChange={(e) => setTrap(e.target.value)}
+          />
+
+          {error && (
+            <p className="rsvp-error" role="alert">
+              {error}
+            </p>
+          )}
+
+          <button
+            className="btn"
+            disabled={status === "sending"}
+          >
+            {status === "sending"
+              ? "Sending…"
+              : attending
+                ? "Confirm attendance"
+                : "Send reply"}
+          </button>
         </form>
       )}
     </section>
